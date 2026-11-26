@@ -1,0 +1,14 @@
+\section{Problem 1}
+\textit{Consider an 16-element 1D line array composed of omnidirectional sensors. in this problem we consider 
+two power sources impinging at $\theta_1$ and $\theta_2$, we will assume that the source at $\theta_1$ is twice
+as powerful as the source of $\theta_2$. i.e., $P_1 = 2P_2$. The measurements are contaminated by white noise
+with $\rho^2_v$ equal to 10\% of $P_1$.}
+\subsection{1.1}
+To estimate how close to two source can be, while still be resolved as independent
+sources, as suggested, the MVDR algorithm will be used:
+\[S(\theta) = \frac{1}{\mathbf{S}^H(\theta)\hat{\mathbf{R}^{-1}}\mathbf{s}(\theta)}\]
+However, in this case the two power sources are not of equal potential, which
+will introduce asymmetry into the spatial spectrum, this means that a minimum
+might not be equidistant from the two peaks of the sources. 
+This can be normalized with respect to $P_1$:
+\[P_1 = 1,\qquad P_2 = \frac{P_1}{2}=0.5,\qquad P_n = \frac{P_1}{10}=0.1\]
