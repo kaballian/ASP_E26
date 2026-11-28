@@ -1,9 +1,9 @@
 [0] Config.pm:307> INFO - This is Biber 2.19
 [0] Config.pm:310> INFO - Logfile is 'exam3.blg'
-[170] biber-MSWIN64:340> INFO - === 
-[234] Biber.pm:419> INFO - Reading 'exam3.bcf'
-[295] Biber.pm:979> INFO - Found 0 citekeys in bib section 0
-[304] bbl.pm:660> INFO - Writing 'exam3.bbl' with encoding 'UTF-8'
-[304] bbl.pm:763> INFO - Output to exam3.bbl
-[304] Biber.pm:131> WARN - The file 'exam3.bcf' does not contain any citations!
-[304] Biber.pm:133> INFO - WARNINGS: 1
+[74] biber-MSWIN64:340> INFO - === 
+[107] Biber.pm:419> INFO - Reading 'exam3.bcf'
+[179] Biber.pm:979> INFO - Found 0 citekeys in bib section 0
+[187] bbl.pm:660> INFO - Writing 'exam3.bbl' with encoding 'UTF-8'
+[188] bbl.pm:763> INFO - Output to exam3.bbl
+[188] Biber.pm:131> WARN - The file 'exam3.bcf' does not contain any citations!
+[188] Biber.pm:133> INFO - WARNINGS: 1

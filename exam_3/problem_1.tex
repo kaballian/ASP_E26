@@ -6,9 +6,91 @@ with $\rho^2_v$ equal to 10\% of $P_1$.}
 \subsection{1.1}
 To estimate how close to two source can be, while still be resolved as independent
 sources, as suggested, the MVDR algorithm will be used:
-\[S(\theta) = \frac{1}{\mathbf{S}^H(\theta)\hat{\mathbf{R}^{-1}}\mathbf{s}(\theta)}\]
+\[S(\theta) = \frac{1}{\mathbf{s}^H(\theta)\hat{\mathbf{R}^{-1}}\mathbf{s}(\theta)}\]
 However, in this case the two power sources are not of equal potential, which
 will introduce asymmetry into the spatial spectrum, this means that a minimum
 might not be equidistant from the two peaks of the sources. 
 This can be normalized with respect to $P_1$:
 \[P_1 = 1,\qquad P_2 = \frac{P_1}{2}=0.5,\qquad P_n = \frac{P_1}{10}=0.1\]
+To create a create a function thats \textit{scans} the angles $\theta$, the
+steering vector $s(\theta)$, its hemetian conjugate and the covariance matrix
+has to be calculated. 
+The steering vector is defined as:
+\[s(\theta) = 
+\begin{bmatrix}
+    1\\
+    e^{j\pi \ sin(\theta)}\\
+    e^{j k \pi k\ sin(\theta)}\\
+    \dots\\
+    e^{j \ (M-1) \ \pi \ sin(\theta)}
+\end{bmatrix},\qquad K = 0,1, \dots , L - 1\]
+And $\mathbf{\hat{R}}^{-1}$ is the covariance matrix \textit{estimation}, and be 
+assembled as:
+\[\mathbf{\hat{R}} = P_1 \ s(\theta_1) \ s^H(\theta_1) + P_2 \ s(\theta_2) \ s^H(\theta_2) + Pn \ \mathbf{Im}\],
+where $\mathbf{Im}$ is the identity matrix, $M \times M$, the same size as the number of sensors in our line array.
+The formula for the MVDR algorithm can be seen as two loops, the inner calculation of 
+$\mathbf{R}$, which is dependent on the two physical angles of $\theta_1, \theta_2$ and the outer calculation
+of steering vectors where the input also is $\theta$, however this is the angles the sweep 
+should include, in this case $-90^{\circ}$ to $90^{\circ}$, with some step resolution. In this case $0.01^{\circ}$
+
+Completing the sweeps, keeping $\theta_1$ fixed at 0, and changing $\theta_2$ between 1 and 0, yields:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{pics/ex1_theta_sweep.png}
+    \caption{MVDR sweep, with 16 sensors, where $\theta_2$ changes between 1 and 10, in increments of 1.
+    In this particular example, the weaker of the two sources, is swept.}
+    \label{fig:ex1_sweep}
+\end{figure}
+In figure: \ref{fig:ex1_sweep} it can be noted that the smaller the angle becomes, the more the
+peaks blend together, at $\theta_2 \approx 4$, there is still a distint peak visible, however a decrease in 1 degree(3, green trace),
+the peak has bled over into the stronger signal, making the transition between the two indistinguishable,
+and at even lower degrees of separation, the begins to add up, such that they effectively becomes additive. 
+And at 0 separation, they should essentially approach the sum of the powers. 
+\subsection{1.2}  
+\textit{For the case of $\theta_1 = 10^{\circ}$ and $\theta_2 = 20^{\circ}$,
+how much can be the signal power be lowered while the two signals can still be recognized?}
+This question can be broken up into two answers, one is to recognize that the
+the initial condition of this system states that \textit{... contaminated by white noise with
+$\sigma^2_v$ equal to 10\% of $P_1$} And $P_2 = 2P_1$, meaning that the entire system is ratiometric,
+so all inputs to the system is dependt on $P_1$ alone, meaning that it is possible
+to decrease its power to almost negative infinity and their ratios would still be the same.
+
+Otherwise, it is possible to introduce a scaling factor $\alpha$
+that relates each of the powers in the covariance matrix, since 
+the steering vectors only affect phase and not magnitude.
+\[P_{1,\alpha} = \alpha P_1,\qquad P_{2,\alpha} = \frac{\alpha P_1}{2}, \qquad \sigma^2_{\alpha} = \frac{\alpha P_1}{10}\]
+The covariance matrix $\mathbf{R}_{\alpha}$ can then be written as:
+\[\mathbf{R}_{\alpha} = \alpha P_1 \ s_1 \ s^H_1 + 
+\frac{\alpha P_1}{2} \ s2 \ s2^H_2 + 
+\frac{\alpha P_1}{10} \mathbf{I}_m\]
+\[\mathbf{R}_{\alpha} = 
+\alpha P_1
+\left[
+     s_1 \ s^H_1 + 
+    \frac{1}{2} \ s2 \ s2^H_2 + 
+    \frac{1}{10} \mathbf{I}_m
+\right]\]
+\[\mathbf{R}_{\alpha}^{-1}
+=
+\frac{1}{\alpha P_1}
+\left[
+     s_1 \ s^H_1 + 
+    \frac{1}{2} \ s2 \ s2^H_2 + 
+    \frac{1}{10} \mathbf{I}_m
+\right]^{-1}
+\]
+\[
+S(\theta) = \frac{1}{\frac{1}{\alpha P_1}\mathbf{s}^H(\theta)\hat{\mathbf{R}^{-1}_{\alpha}}\mathbf{s}(\theta)}
+\Rightarrow \frac{\alpha P_1}{\mathbf{s}^H(\theta)\hat{\mathbf{R}^{-1}_{\alpha}}\mathbf{s}(\theta)}
+\]
+Sweeping the function in steps of $\frac{1}{2^n}, \qquad n=0... 8$ yields:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{pics/ex1_2_alpha_sweep.png}
+    \caption{some text zulul}
+    \label{fig:ex_2}
+\end{figure}
+
+Inkluder en test hvor noise er konstant 0.1!
+\subsection{1.3}
+\textit{Compute the weight vector and plot the array gain.}
