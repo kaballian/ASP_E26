@@ -110,7 +110,7 @@ Therefore approach this limit with the source power severely decreases the
 distinction between what is a source and what is noise. 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.48\textwidth]{pics/ex1_2_alpha_sweep_fixed.png}
+    \includegraphics[width=0.75\textwidth]{pics/ex1_2_alpha_sweep_fixed.png}
     \caption{OMEGALUL}
     \label{fig:ex1_2_fixed}
 \end{figure}
@@ -148,7 +148,7 @@ The complex weight vector:
     w_0\\
     w_1\\
     ...\\
-    w_15
+    w_{15}
 \end{bmatrix}\]
 And the steering matrix $S$:
 \[S=\begin{bmatrix}
@@ -162,3 +162,19 @@ And the steering matrix $S$:
     e^{-j15\pi sin(\theta_0)} & e^{-j15\pi sin(\theta_1)} &e^{-j15\pi sin(\theta_2)}
 \end{bmatrix}
 \] 
+This leads to the null steering gain plot:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{pics/ex1_3_null_steer_gain.png}
+    \caption{circular plot of null steering gain, the blue line shows the attenuation at every angle. The desired angle of 
+    $\theta_0$ has almost zero attenuation, meaning almost, unity gain, whereas the two undesired angles $\theta_1, \theta_2$ has heavy
+    attenuation, meaning that any signal pickup at those angles, gets significantly reduced.}
+    \label{fig:ex_1_3_gain}
+\end{figure}
+The weights for beamformer $w$:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{pics/ex1_3_null_steer_weights.png}
+    \caption{weights, zulul}
+    \label{fig:ex_1_3_weights}
+\end{figure}
