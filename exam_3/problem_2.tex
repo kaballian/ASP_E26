@@ -2,3 +2,49 @@
 \subsection{}
 \textit{Load the data set and make a preliminary analysis of the signal by computing and plotting
 the power spectral density. What can be derived from the plot?}
+
+The signal can be loaded using Python, to plot the signal. Very little information is
+gained by plotting it in the time domain, as it appears quite noisy, thus the 
+frequency domain is more interesting.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{pics/ex2_1_original.png}
+    \caption{NMR signal loaded and analysed in the frequency domain, and then afterwards
+    plottet as the power density spectrum.}
+    \label{fig:ex2_1_org}
+\end{figure}
+Generally, the power density spectrum tells us how the power of a given signal is spread
+across the frequency spectrum in $\frac{V^2}{Hz}$, In this case it can be verified that 
+there is a frequency component present at $5Khz$, and that this power is significantly 
+higher that the surrounding signal, however the general noise of the signal, which
+can both be seen in the frequency plot on figure: \ref{fig:ex2_1_org}, where the frequency
+bins from the signal is spread, almost even across the entire spectrum of the samples signal.
+One should note here that, the frequency spectrum is limited to half the sampling rate, thus
+even more frequency content could be present at higher frequencies, however one cannot be
+certain that some noise components could have been aliased down into the \textit{visible} 
+spectrum.
+Looking at the power density spectrum, which follows the frequency content, there is almost
+unformly distribued power across the spectrum, however in both plots, it seems decreasing, as in 
+almost inversely proporional to frequency, or $\frac{1}{f}$ noise.
+
+\subsection{}
+\textit{Design an appropriate band-pass filter and use this to carve out the 
+5kHz signal. Determine the envelope of the 5kHz signal, preferably with a Hilber transformation
+based method. What, if anything, can be derived from the envelope?}
+To peer deeper into the signal, to gain some insight, a pass-band filter must be implemented.
+From figure: \ref{fig:ex2_1_org} the 5 kHz peak seems very narrow, thus the Q factor of
+the filter must be high, making the filter \textit{narrow}, thus the low and high cutoff points
+must be close. In this case, a filter with a pass-band of 250Hz is chosen, such that
+the low cutoff sits 125 Hz below 5kHz, and the high cutoff is 125 Hz above.
+Pythons built in functions has been used to implement such a filter, in this case a butterworth
+filter is chosen, due its relatively flat magnitude response, because the filter should not
+alter the content of the signal in the area of interest.
+And given the narrowness of the peak, the filter should also have a steep characteristic,
+thus a 3 order filter, which would give $\approx 60dB$ rollof, should ideally preserve 
+the pass-band and attentuate the the noise, quite effectively.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{pics/ex2_2_filtered.png}
+    \caption{Noisy signal post-filtering}
+    \label{fig:ex2_2_post}
+\end{figure}
