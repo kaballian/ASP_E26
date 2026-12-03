@@ -48,3 +48,18 @@ the pass-band and attentuate the the noise, quite effectively.
     \caption{Noisy signal post-filtering}
     \label{fig:ex2_2_post}
 \end{figure}
+
+Since our signal is real values and can generally be described by some
+sinusoid ie. $f(t) = A \ cos(2\pi t)$, using the hilbert transform, it is possible
+to determine how the 5kHz changes over time, after the bandpass filter. This
+can give an indication of amplitude decay. 
+The hilbert transform is implemented to add a $90^{\circ}$ phase shifted version
+of the allready filtered signal, which creates an analytic signal comprising of
+the filtered signal and the transformed signal
+\[z(t) = x_f(t) + j \mathcal{H}\{x_f(t)\}\]
+Since the phase shift can be represented as a sine wave:
+\[z(t) = A \ cos(2\pi t) + j A \ sin(2\pi t)\],
+taking the magnitude of the this yields:
+\[|z(t)| = \sqrt{(A \ cos(2\pi t))^2 + (A \ sin(2\pi t)^2)} = A(t)\]
+This means that the carrier oscillation from the signal has been removmed
+and what remains is the amplitude information.
