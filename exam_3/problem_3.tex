@@ -1,0 +1,81 @@
+\section{problem 3}
+\subsection{}
+The motivation behind the use of matched filters is to inspect a 
+given signal and see if it possible to detech a known signal.
+The given signal $s(n)$ is:
+\[s(n) = \begin{bmatrix}
+   1\\-\frac{3}{2}\\1\\-\frac{1}{2} 
+\end{bmatrix}\]
+However, the order of the signal samples has to be reversed following:
+\[\mathbf{s} = \begin{bmatrix}
+    s[p-2]\\ s[p-1]\\ \vdots \\ s[0]
+\end{bmatrix}, \qquad 
+\Rightarrow 
+\begin{bmatrix}
+-\frac{1}{2}\\1\\-\frac{3}{2}\\1
+\end{bmatrix}\]
+The additive noise which distorts the input signal is given as:
+\[r_v(l) = 0.3^{|l|}\]
+And since this the signal $s(n)$ has a length of $N = 4$ the 
+autocorellation matrix $\mathbf{R}$ should be a 4x4 matrix.
+\[\mathbf{R}_v = 
+\begin{bmatrix}
+    1 & \alpha & \alpha^2 & \dots & \alpha^{N-1}\\
+    \alpha & 1 & \alpha & \dots & \alpha^{N-2}\\
+    \vdots & \vdots & \vdots & \dots & \vdots\\
+    \alpha^{N-1} & \alpha^{N-2} & \alpha^{N-3} & \dots & 1\\
+\end{bmatrix}
+\Rightarrow
+\begin{bmatrix}
+    1       & 0.3   & 0.09  & 0.027 \\
+    0.3     & 1     & 0.03  & 0.09  \\
+    0.09    & 0.3   & 1     & 0.03  \\
+    0.027   & 0.09  & 0.3   & 1     \\
+\end{bmatrix}\]
+And to find the maximum SNR, the coefficient $k$ can be calculated:
+\[k= \frac{1}{s^T \ \mathbf{R}_v^{-1} \mathbf{s}} = 0.1320\]
+This is then used to calculate the impulse reponse of the optimum
+filter:
+\[h = k \ \mathbf{R}^{-1} s = 
+\begin{bmatrix}
+    -0.116\\
+    0.245\\
+    -0.324\\
+    0.213
+\end{bmatrix} \]
+With this, it is possible to calculate the SNR of the output signal using:
+\[SNR_o = a^2 \ s^T \ \mathbf{R}_v^{-1} \mathbf{s}\]
+However the factor $a$ is an attenuation factor, which in this
+case would have to be assumbed to be 1, such that it is effectively
+cancelled from the equation. This means that the final SNR of the
+matched filter will be:
+\[SNR_o =  s^T \ \mathbf{R}_v^{-1} \mathbf{s} = 7.57 
+\Rightarrow 10 \log_{10}(7.57) = 8.79dB\]
+\subsection{}
+\textit{Conduct a time-domain simulation of the matched filter scenario...}
+To create a simulation of this particular case, it is possible to create 
+a signal of random white noise of a fixed length, and then bury the
+the signal $s(n)$ within it, then run the signal through the filter:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{pics/ex3_2_matched.png}
+    \caption{The signal $s(n)$ is embedded within the random noise signal, of 30
+    samples. At sample time 10, the signal is embedded. The red line indicates the}
+    \label{fig:ex3_2_match}
+\end{figure}
+In the simulation above, the impulse response of the filter which was calculated earlier,
+is convolved with the noisy signal, following the standard implementation:
+\[y[n] = \sum_{k=0}^{p-1} = h[k]x[n-k]\] 
+As it progresses through the signal, when the desired signal sequence is fully 
+ran through the filter at $N=13$, marked by the red line, this is the point when the filter
+have essentially sequence matched the very thing it is looking for, essentially maximizing
+the SNR at this point.
+
+The small danger with this particular simulation example is, that there is a small chance
+that the random number generator, which is responsible for the noise, could create a 
+sequence with the correct signs and matching amplitudes, that the filter
+could be cheated into showing a false positive. Thus increasing the desired sequence 
+would lower this chance.
+
+\subsection{}
+
