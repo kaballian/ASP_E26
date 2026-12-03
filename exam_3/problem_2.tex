@@ -63,3 +63,22 @@ taking the magnitude of the this yields:
 \[|z(t)| = \sqrt{(A \ cos(2\pi t))^2 + (A \ sin(2\pi t)^2)} = A(t)\]
 This means that the carrier oscillation from the signal has been removmed
 and what remains is the amplitude information.
+
+Implementing the hilbert using the built in function in python scipy, yields:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{pics/ex2_2_hilbert.png}
+    \caption{The filtered NMR signal in blue, overlaid with the hilbert
+    envelope at different time resolutions. It is possible to observe the oscillations
+    of the 5kHz. A single window of the time resolution on the picture is highlighed in green, consisting
+    of 10 periods, the green area is $2ms \ \Rightarrow f=1/2ms = 500Hz \Rightarrow 10*500HZ = 5kHz$  }
+    \label{fig:ex2_2_hilbert}
+\end{figure}
+
+\subsection{}
+\textit{Use methods of your own choice to further analyze the 5kHz signal...}
+From the characteristics of the signal both in time and frequency, it seems almost
+impossible to tell what other components of other sources the NMR instrument
+has picked up. The area of the receiver coil is $2500m^2$, which is quite a large area,
+thus it could have picked up any number of other sources that could be buried underground
+or transmitted relatively close above it.
