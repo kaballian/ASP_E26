@@ -3,7 +3,8 @@
 two power sources impinging at $\theta_1$ and $\theta_2$, we will assume that the source at $\theta_1$ is twice
 as powerful as the source of $\theta_2$. i.e., $P_1 = 2P_2$. The measurements are contaminated by white noise
 with $\rho^2_v$ equal to 10\% of $P_1$.}
-\subsection{1.1}
+\subsection{}
+
 To estimate how close to two source can be, while still be resolved as independent
 sources, as suggested, the MVDR algorithm will be used:
 \[S(\theta) = \frac{1}{\mathbf{s}^H(\theta)\hat{\mathbf{R}^{-1}}\mathbf{s}(\theta)}\]
@@ -13,21 +14,22 @@ might not be equidistant from the two peaks of the sources.
 This can be normalized with respect to $P_1$:
 \[P_1 = 1,\qquad P_2 = \frac{P_1}{2}=0.5,\qquad P_n = \frac{P_1}{10}=0.1\]
 To create a create a function thats \textit{scans} the angles $\theta$, the
-steering vector $s(\theta)$, its hemetian conjugate and the covariance matrix
-has to be calculated. 
+steering vector $s(\theta)$, its hermetian conjugate and the covariance matrix
+has to be calculated. It is important to note that it is assumed that the distance
+between each of the sensors is $\frac{\lambda}{2}$
 The steering vector is defined as:
-\[s(\theta) = 
+\[s(\theta_k) = 
 \begin{bmatrix}
     1\\
-    e^{j\pi \ sin(\theta)}\\
-    e^{j k \pi k\ sin(\theta)}\\
+    e^{j\pi \ sin(\theta_k)}\\
+    e^{j k \pi k\ sin(\theta_k)}\\
     \dots\\
-    e^{j \ (M-1) \ \pi \ sin(\theta)}
+    e^{j \ (M-1) \ \pi \ sin(\theta_k)}
 \end{bmatrix},\qquad K = 0,1, \dots , L - 1\]
-And $\mathbf{\hat{R}}^{-1}$ is the covariance matrix \textit{estimation}, and be 
-assembled as:
-\[\mathbf{\hat{R}} = P_1 \ s(\theta_1) \ s^H(\theta_1) + P_2 \ s(\theta_2) \ s^H(\theta_2) + Pn \ \mathbf{Im}\],
-where $\mathbf{Im}$ is the identity matrix, $M \times M$, the same size as the number of sensors in our line array.
+And $\mathbf{\hat{R}}^{-1}$ is the covariance matrix \textit{estimation}, and can be 
+constructed as:
+\[\mathbf{\hat{R}} = P_1 \ s(\theta_1) \ s^H(\theta_1) + P_2 \ s(\theta_2) \ s^H(\theta_2) + Pn \ \mathbf{I}\]
+Where $\mathbf{Im}$ is the identity matrix, $M \times M$, the same size as the number of sensors in our line array.
 The formula for the MVDR algorithm can be seen as two loops, the inner calculation of 
 $\mathbf{R}$, which is dependent on the two physical angles of $\theta_1, \theta_2$ and the outer calculation
 of steering vectors where the input also is $\theta$, however this is the angles the sweep 
@@ -36,7 +38,7 @@ should include, in this case $-90^{\circ}$ to $90^{\circ}$, with some step resol
 Completing the sweeps, keeping $\theta_1$ fixed at 0, and changing $\theta_2$ between 1 and 0, yields:
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{pics/ex1_theta_sweep.png}
+    \includegraphics[width=0.8\textwidth]{pics/ex1_theta_sweep.png}
     \caption{MVDR sweep, with 16 sensors, where $\theta_2$ changes between 1 and 10, in increments of 1.
     In this particular example, the weaker of the two sources, is swept.}
     \label{fig:ex1_sweep}
@@ -46,67 +48,74 @@ peaks blend together, at $\theta_2 \approx 4$, there is still a distint peak vis
 the peak has bled over into the stronger signal, making the transition between the two indistinguishable,
 and at even lower degrees of separation, the begins to add up, such that they effectively becomes additive. 
 And at 0 separation, they should essentially approach the sum of the powers. 
-\subsection{1.2}  
+
+\subsection{}  
 \textit{For the case of $\theta_1 = 10^{\circ}$ and $\theta_2 = 20^{\circ}$,
 how much can be the signal power be lowered while the two signals can still be recognized?}
-This question can be broken up into two answers, one is to recognize that the
-the initial condition of this system states that \textit{... contaminated by white noise with
-$\sigma^2_v$ equal to 10\% of $P_1$} And $P_2 = 2P_1$, meaning that the entire system is ratiometric,
-so all inputs to the system is dependt on $P_1$ alone, meaning that it is possible
-to decrease its power to almost negative infinity and their ratios would still be the same.
 
-Otherwise, it is possible to introduce a scaling factor $\alpha$
-that relates each of the powers in the covariance matrix, since 
-the steering vectors only affect phase and not magnitude.
-\[P_{1,\alpha} = \alpha P_1,\qquad P_{2,\alpha} = \frac{\alpha P_1}{2}, \qquad \sigma^2_{\alpha} = \frac{\alpha P_1}{10}\]
-The covariance matrix $\mathbf{R}_{\alpha}$ can then be written as:
-\[\mathbf{R}_{\alpha} = \alpha P_1 \ s_1 \ s^H_1 + 
-\frac{\alpha P_1}{2} \ s2 \ s2^H_2 + 
-\frac{\alpha P_1}{10} \mathbf{I}_m\]
-\[\mathbf{R}_{\alpha} = 
-\alpha P_1
-\left[
-     s_1 \ s^H_1 + 
-    \frac{1}{2} \ s2 \ s2^H_2 + 
-    \frac{1}{10} \mathbf{I}_m
-\right]\]
-\[\mathbf{R}_{\alpha}^{-1}
-=
-\frac{1}{\alpha P_1}
-\left[
-     s_1 \ s^H_1 + 
-    \frac{1}{2} \ s2 \ s2^H_2 + 
-    \frac{1}{10} \mathbf{I}_m
-\right]^{-1}
-\]
-\[
-S(\theta) = \frac{1}{\frac{1}{\alpha P_1}\mathbf{s}^H(\theta)\hat{\mathbf{R}^{-1}_{\alpha}}\mathbf{s}(\theta)}
-\Rightarrow \frac{\alpha P_1}{\mathbf{s}^H(\theta)\hat{\mathbf{R}^{-1}_{\alpha}}\mathbf{s}(\theta)}
-\]
-Sweeping the function in steps of $\frac{1}{2^n}, \qquad n=0... 8$ yields:
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{pics/ex1_2_alpha_sweep.png}
-    \caption{some text zulul}
-    \label{fig:ex_1_2_ratiometric}
-\end{figure}
+% This question can be broken up into two answers, one is to recognize that the
+% the initial condition of this system states that \textit{... contaminated by white noise with
+% $\sigma^2_v$ equal to 10\% of $P_1$} And $P_2 = 2P_1$, meaning that the entire system is ratiometric,
+% so all inputs to the system is dependt on $P_1$ alone, meaning that it is possible
+% to decrease its power to almost negative infinity and their ratios would still be the same.
 
-Alternatively, the noise power can remained fixed at the given factor of $\sigma^2 = 0.1$, then having
-the alpha factor only present in the covariance terms where the sources 
-are present. This will yield the equation:
-\[R_{\alpha} = \alpha P_1S_1 S_1^H + \alpha P_2 S_2^H + \sigma^2 \mathbf{In} \]
+% Otherwise, it is possible to introduce a scaling factor $\alpha$
+% that relates each of the powers in the covariance matrix, since 
+% the steering vectors only affect phase and not magnitude.
+% \[P_{1,\alpha} = \alpha P_1,\qquad P_{2,\alpha} = \frac{\alpha P_1}{2}, \qquad \sigma^2_{\alpha} = \frac{\alpha P_1}{10}\]
+% The covariance matrix $\mathbf{R}_{\alpha}$ can then be written as:
+% \[\mathbf{R}_{\alpha} = \alpha P_1 \ s_1 \ s^H_1 + 
+% \frac{\alpha P_1}{2} \ s2 \ s2^H_2 + 
+% \frac{\alpha P_1}{10} \mathbf{I}_m\]
+% \[\mathbf{R}_{\alpha} = 
+% \alpha P_1
+% \left[
+%      s_1 \ s^H_1 + 
+%     \frac{1}{2} \ s2 \ s2^H_2 + 
+%     \frac{1}{10} \mathbf{I}_m
+% \right]\]
+% \[\mathbf{R}_{\alpha}^{-1}
+% =
+% \frac{1}{\alpha P_1}
+% \left[
+%      s_1 \ s^H_1 + 
+%     \frac{1}{2} \ s2 \ s2^H_2 + 
+%     \frac{1}{10} \mathbf{I}_m
+% \right]^{-1}
+% \]
+% \[
+% S(\theta) = \frac{1}{\frac{1}{\alpha P_1}\mathbf{s}^H(\theta)\hat{\mathbf{R}^{-1}_{\alpha}}\mathbf{s}(\theta)}
+% \Rightarrow \frac{\alpha P_1}{\mathbf{s}^H(\theta)\hat{\mathbf{R}^{-1}_{\alpha}}\mathbf{s}(\theta)}
+% \]
+% Sweeping the function in steps of $\frac{1}{2^n}, \qquad n=0... 8$ yields:
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=\textwidth]{pics/ex1_2_alpha_sweep.png}
+%     \caption{some text zulul}
+%     \label{fig:ex_1_2_ratiometric}
+% \end{figure}
+
+In this case, the noise power is assumed to be fixed at the given factor of $\sigma^2 = 0.1$, 
+This then requires the introduction of a scaling factor $\alpha$, which relates the terms in the covariance matrix.
+Since the steering vector only affect phase and magnitude:
+
+\[P_{1,\alpha} = \alpha P_1,\qquad P_{2,\alpha} = \frac{\alpha P_1}{2}, \qquad \sigma^2 = \frac{1}{10}\]
+
+The covariance expression can then be rewritten as:
+\[R_{\alpha} = \alpha P_1S_1 S_1^H + \alpha P_2 S_2^H + \sigma^2 \mathbf{I} \]
 \[S_{\theta} = \frac{1}{s^H(\theta)
 \left[\alpha(P_1S_1 S_1^H + P_2 S_2^H) + \sigma^2 \mathbf{In}\right]^{-1}}
 s(\theta)\]
 The leads to the point where $\alpha \rightarrow 0$
 \[\lim_{\alpha \rightarrow 0} = S_{\alpha}(\theta) 
-= \frac{1}{s^H(\theta)\frac{1}{\sigma^2}\mathbf{In}s(\theta)}
+= \frac{1}{s^H(\theta)\frac{1}{\sigma^2}\mathbf{I}s(\theta)}
 = \frac{\sigma^2}{s^H(\theta)s(\theta)}\]
 The hermitian transpose is the complex transpose, and makes the column into a row vector
 so that each element equals to unit magnitude, and the sizes of both
-vectors are defined by the number of sensor, therefore $=M$
+vectors are defined by the number of sensors, therefore $=M$, as the power goes to 
+zero the noise floor essentially becomes:
 \[\Rightarrow \frac{\sigma^2}{M} = 10 \ log_{10}\left(\frac{0.1}{16}\right) \approx -22dB\]
-Therefore approach this limit with the source power severely decreases the
+This means that approaching this limit with the source power severely decreases the
 distinction between what is a source and what is noise. 
 \begin{figure}[H]
     \centering
@@ -114,8 +123,11 @@ distinction between what is a source and what is noise.
     \caption{OMEGALUL}
     \label{fig:ex1_2_fixed}
 \end{figure}
-\subsection{1.3}
+
+
+\subsection{}
 \textit{Compute the weight vector and plot the array gain.}
+
 The goal here is to suppress or attenuate signals arriving from undesired
 directions, in this case $\theta_1 = 20^{\circ}, \theta_2 = 60^{\circ}$, where gain
 should ideally be zero. And for the desired angle $\theta_0 = 50$, gain
@@ -149,7 +161,15 @@ The complex weight vector:
     w_1\\
     ...\\
     w_{15}
-\end{bmatrix}\]
+\end{bmatrix}
+=
+\begin{bmatrix}
+0.0723+0.0075j\\ -0.0642+0.032j\\   0.0293-0.0705j\\  0.0311+0.0657j\\
+-0.0567-0.0189j\\  0.0469-0.016j\\  -0.028 +0.0433j\\ -0.0175-0.0544j\\
+0.0549+0.0159j\\ -0.0425+0.0292j\\  0.0147-0.0474j\\  0.0206+0.0561j\\
+-0.0665-0.0292j\\  0.0696-0.0314j\\ -0.0301+0.0651j\\ -0.0097-0.072j
+\end{bmatrix}
+\]
 And the steering matrix $S$:
 \[S=\begin{bmatrix}
     s(\theta_0) \ s(\theta_1) \ s(\theta_2)\end{bmatrix}
@@ -162,19 +182,25 @@ And the steering matrix $S$:
     e^{-j15\pi sin(\theta_0)} & e^{-j15\pi sin(\theta_1)} &e^{-j15\pi sin(\theta_2)}
 \end{bmatrix}
 \] 
+Using the formula for array gain:
+\[\mathcal{G}(\theta) = \mathbf{W}^H\mathbf{s(\theta)} = \sum_{i=0}^{M-1} w_i e^{ji\pi sin(\theta)}\]
 This leads to the null steering gain plot:
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\linewidth]{pics/ex1_3_null_steer_gain.png}
+    \includegraphics[width=0.65\linewidth]{pics/ex1_3_null_steer_gain.png}
     \caption{circular plot of null steering gain, the blue line shows the attenuation at every angle. The desired angle of 
     $\theta_0$ has almost zero attenuation, meaning almost, unity gain, whereas the two undesired angles $\theta_1, \theta_2$ has heavy
     attenuation, meaning that any signal pickup at those angles, gets significantly reduced.}
     \label{fig:ex_1_3_gain}
 \end{figure}
-The weights for beamformer $w$:
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.75\textwidth]{pics/ex1_3_null_steer_weights.png}
-    \caption{weights, zulul}
-    \label{fig:ex_1_3_weights}
-\end{figure}
+% The weights for beamformer $w$:
+% \begin{figure}[H]
+%     \centering
+%     \includegraphics[width=0.75\textwidth]{pics/ex1_3_null_steer_weights.png}
+%     \caption{weights, zulul}
+%     \label{fig:ex_1_3_weights}
+% \end{figure}
+\subsection{}
+A potential improvement to the null-steering beamformer would be to increase the amount 
+of sensors available. Since M is a factor in steering vector, this means that there are 
+more angles available, meaning more selectivity. 
