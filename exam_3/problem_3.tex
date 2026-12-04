@@ -53,6 +53,7 @@ matched filter will be:
 \Rightarrow 10 \log_{10}(7.57) = 8.79dB\]
 \subsection{}
 \textit{Conduct a time-domain simulation of the matched filter scenario...}
+
 To create a simulation of this particular case, it is possible to create 
 a signal of random white noise of a fixed length, and then bury the
 the signal $s(n)$ within it, then run the signal through the filter:
@@ -74,7 +75,7 @@ the SNR at this point.
 The inherent danger with this particular simulation example is, that there is a small chance
 that the random number generator, which is responsible for the noise, could create a 
 sequence with the correct signs and matching amplitudes, that the filter
-could be cheated into showing a false positive. Thus increasing the desired sequence 
+could be cheated into showing a false positive. Thus increasing the length of the desired sequence 
 would lower this chance.
 
 \subsection{}
@@ -103,9 +104,10 @@ The final SNR in this case is then: $SNR_o = 15.4$ which equates to $11.8 dB$
 
 So it can be seen as an increase in SNR, the reason this is, is because the larger
 factor introduced in $r_{v2}$ is how much each noise sample is correlated to each other.
-From the $\alpha$ notation used ealier, relating to autocorrelation, as it approaches
-1, the energy is concentrated around $\omega = 0$, low frequency DC content, whereas
-lower values of alpha, approaching 0, means that the power spectral density is more spread 
+From the notation used ealier regarding SNR, $a$ is an attentuation factor, also called $\alpha$ elsewhere 
+relating to autocorrelation, as it approaches1, the energy is concentrated around $\omega = 0$, 
+low frequency DC content, whereas
+lower values of $\alpha$, approaching 0, means that the power spectral density is more spread 
 out over the entire spectrum making it lower everywhere. 
 In this case where the input signal has a sign change for every consecutive sample, means that
 there is more high frequency content. 

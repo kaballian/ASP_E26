@@ -54,17 +54,26 @@ the pass-band and attentuate the the noise, quite effectively.
 \end{figure}
 
 Since our signal is real values and can generally be described by some
-sinusoid ie. $f(t) = A \ cos(2\pi f t)$, using the hilbert transform, it is possible
+sinusoid ie. $f(t) = A(t) \ cos(2\pi f t)$, using the hilbert transform, it is possible
 to determine how the 5kHz changes over time, after the bandpass filter. This
 can give an indication of amplitude decay. 
 The hilbert transform is implemented to add a $90^{\circ}$ phase shifted version
 of the allready filtered signal, which creates an analytic signal comprising of
-the filtered signal and the transformed signal
-\[z(t) = x_f(t) + j \mathcal{H}\{x_f(t)\}\]
+the filtered signal and the transformed signal, and expressing $2\pi ft = \omega t$
+\[
+z(t) = f(t) + j \mathcal{H}\{f(t)\}
+\Rightarrow
+z(t) = A(t) \ cos(\omega t) + j \ A(t) \ cos\left(\omega t - \frac{\pi}{2}\right)
+\] 
 Since the phase shift can be represented as a sine wave:
-\[z(t) = A \ cos(2\pi f t) + j A \ sin(2\pi f t)\]
-taking the magnitude of the this yields:
-\[|z(t)| = \sqrt{(A \ cos(2\pi f t))^2 + (A \ sin(2\pi f t)^2)} = |A(t)|\]
+\[z(t) = A(t) \ cos(\omega t) + j A(t) \ sin(\omega t)\]
+This is essentially a complex number on sum form $ z = a+jb$ and taking 
+the magnitude of the this yields:
+\[
+|z(t)| = \sqrt{(A(t) \ cos(\omega t))^2 + (A(t) \ sin(\omega t))^2} 
+= \sqrt{A^2(t)\underbrace{(cos^2(\omega t) + sin^2(\omega t))}_{=1}}
+= |A(t)|
+\]
 This means that the carrier oscillation from the signal has been removmed
 and what remains is the amplitude information.
 
@@ -86,3 +95,8 @@ impossible to tell what other components of other sources the NMR instrument
 has picked up. The area of the receiver coil is $2500m^2$, which is quite a large area,
 thus it could have picked up any number of other sources that could be buried underground
 or transmitted relatively close above it.
+
+Another tool that could be used would be STFT (short term fourier transform),
+this could potentially show some frequency content that might be drowned out 
+when computing the whole spectrum all at once, if say a signal is only
+present some of the time, it would show up on an STFT plot.

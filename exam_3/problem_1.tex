@@ -29,7 +29,7 @@ The steering vector is defined as:
 And $\mathbf{\hat{R}}^{-1}$ is the covariance matrix \textit{estimation}, and can be 
 constructed as:
 \[\mathbf{\hat{R}} = P_1 \ s(\theta_1) \ s^H(\theta_1) + P_2 \ s(\theta_2) \ s^H(\theta_2) + Pn \ \mathbf{I}\]
-Where $\mathbf{Im}$ is the identity matrix, $M \times M$, the same size as the number of sensors in our line array.
+Where $\mathbf{I}$ is the identity matrix, $M \times M$, the same size as the number of sensors in our line array.
 The formula for the MVDR algorithm can be seen as two loops, the inner calculation of 
 $\mathbf{R}$, which is dependent on the two physical angles of $\theta_1, \theta_2$ and the outer calculation
 of steering vectors where the input also is $\theta$, however this is the angles the sweep 
@@ -102,13 +102,17 @@ Since the steering vector only affect phase and magnitude:
 \[P_{1,\alpha} = \alpha P_1,\qquad P_{2,\alpha} = \frac{\alpha P_1}{2}, \qquad \sigma^2 = \frac{1}{10}\]
 
 The covariance expression can then be rewritten as:
-\[R_{\alpha} = \alpha P_1S_1 S_1^H + \alpha P_2 S_2^H + \sigma^2 \mathbf{I} \]
+\[
+R_{\alpha} = P_{1,\alpha}s_1s_1^H + P_{2,\alpha} s_2s_2^H + \sigma^2 \mathbf{I} 
+\Rightarrow
+\alpha P_1s_1s_1^H + \frac{\alpha P_1}{2}s_2s_2^H + \sigma^2 \mathbf{I}
+\]
 \[S_{\theta} = \frac{1}{s^H(\theta)
-\left[\alpha(P_1S_1 S_1^H + P_2 S_2^H) + \sigma^2 \mathbf{In}\right]^{-1}}
-s(\theta)\]
+\left[\alpha(P_1s_1s_1^H + \frac{P1}{2}s_2s_2^H) + \sigma^2 \mathbf{I}\right]^{-1}s(\theta)}
+\]
 The leads to the point where $\alpha \rightarrow 0$
-\[\lim_{\alpha \rightarrow 0} = S_{\alpha}(\theta) 
-= \frac{1}{s^H(\theta)\frac{1}{\sigma^2}\mathbf{I}s(\theta)}
+\[\lim_{\alpha \rightarrow 0} S_{\alpha}(\theta) 
+= \frac{1}{s^H(\theta)\frac{1}{\sigma^2}\mathbf{I} \ s(\theta)}
 = \frac{\sigma^2}{s^H(\theta)s(\theta)}\]
 The hermitian transpose is the complex transpose, and makes the column into a row vector
 so that each element equals to unit magnitude, and the sizes of both
@@ -127,7 +131,7 @@ distinction between what is a source and what is noise.
 
 In figure: \ref{fig:ex1_2_fixed} it can be seen that the two sources 
 are still somewhat distinguishable at $\alpha = 0.01$, however this is relative to 
-the noise power which resised at $-22dB$ which effectively has become the 
+the noise power which resides at $-22dB$ which effectively has become the 
 lower bound, whether any practical system could percive the difference in reality
 is another question, as noise power is rarely fixed and thermal noise
 from the measureing equipment would like increase the noise floor, 
