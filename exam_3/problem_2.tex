@@ -16,7 +16,9 @@ frequency domain is more interesting.
 Generally, the power density spectrum tells us how the power of a given signal is spread
 across the frequency spectrum in $\frac{V^2}{Hz}$, In this case it can be verified that 
 there is a frequency component present at $5Khz$, and that this power is significantly 
-higher that the surrounding signal, however the general noise of the signal, which
+higher that the surrounding signal, it can also be seen that there is a slight spike at $f=10kHz$ and $f=15kHz$,
+which are the 2 and 3 times the peak, which most likely are harmonics from the desired signal.
+However the general noise of the signal, which
 can both be seen in the frequency plot on figure: \ref{fig:ex2_1_org}, where the frequency
 bins from the signal is spread, almost even across the entire spectrum of the samples signal.
 One should note here that, the frequency spectrum is limited to half the sampling rate, thus
@@ -52,7 +54,7 @@ the pass-band and attentuate the the noise, quite effectively.
 \end{figure}
 
 Since our signal is real values and can generally be described by some
-sinusoid ie. $f(t) = A \ cos(2\pi t)$, using the hilbert transform, it is possible
+sinusoid ie. $f(t) = A \ cos(2\pi f t)$, using the hilbert transform, it is possible
 to determine how the 5kHz changes over time, after the bandpass filter. This
 can give an indication of amplitude decay. 
 The hilbert transform is implemented to add a $90^{\circ}$ phase shifted version
@@ -60,9 +62,9 @@ of the allready filtered signal, which creates an analytic signal comprising of
 the filtered signal and the transformed signal
 \[z(t) = x_f(t) + j \mathcal{H}\{x_f(t)\}\]
 Since the phase shift can be represented as a sine wave:
-\[z(t) = A \ cos(2\pi t) + j A \ sin(2\pi t)\],
+\[z(t) = A \ cos(2\pi f t) + j A \ sin(2\pi f t)\]
 taking the magnitude of the this yields:
-\[|z(t)| = \sqrt{(A \ cos(2\pi t))^2 + (A \ sin(2\pi t)^2)} = A(t)\]
+\[|z(t)| = \sqrt{(A \ cos(2\pi f t))^2 + (A \ sin(2\pi f t)^2)} = |A(t)|\]
 This means that the carrier oscillation from the signal has been removmed
 and what remains is the amplitude information.
 
@@ -73,7 +75,7 @@ Implementing the hilbert using the built in function in python scipy, yields:
     \caption{The filtered NMR signal in blue, overlaid with the hilbert
     envelope at different time resolutions. It is possible to observe the oscillations
     of the 5kHz. A single window of the time resolution on the picture is highlighed in green, consisting
-    of 10 periods, the green area is $2ms \ \Rightarrow f=1/2ms = 500Hz \Rightarrow 10*500HZ = 5kHz$  }
+    of 10 periods, the green area is $2ms \ \Rightarrow f=1/2ms = 500Hz \Rightarrow 10\cdot500Hz = 5kHz$  }
     \label{fig:ex2_2_hilbert}
 \end{figure}
 

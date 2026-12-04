@@ -46,7 +46,7 @@ Completing the sweeps, keeping $\theta_1$ fixed at 0, and changing $\theta_2$ be
 In figure: \ref{fig:ex1_sweep} it can be noted that the smaller the angle becomes, the more the
 peaks blend together, at $\theta_2 \approx 4$, there is still a distint peak visible, however a decrease in 1 degree(3, green trace),
 the peak has bled over into the stronger signal, making the transition between the two indistinguishable,
-and at even lower degrees of separation, the begins to add up, such that they effectively becomes additive. 
+and at even lower degrees of separation, the powers begins to add up, such that they effectively becomes additive. 
 And at 0 separation, they should essentially approach the sum of the powers. 
 
 \subsection{}  
@@ -120,9 +120,18 @@ distinction between what is a source and what is noise.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.75\textwidth]{pics/ex1_2_alpha_sweep_fixed.png}
-    \caption{OMEGALUL}
+    \caption{This graph shows the two sources, where the noise power is fixed,
+    and the two sources, still related through the power ratio, is gradually lowered}
     \label{fig:ex1_2_fixed}
 \end{figure}
+
+In figure: \ref{fig:ex1_2_fixed} it can be seen that the two sources 
+are still somewhat distinguishable at $\alpha = 0.01$, however this is relative to 
+the noise power which resised at $-22dB$ which effectively has become the 
+lower bound, whether any practical system could percive the difference in reality
+is another question, as noise power is rarely fixed and thermal noise
+from the measureing equipment would like increase the noise floor, 
+getting it even closer to the actual measurement.
 
 
 \subsection{}
@@ -138,9 +147,11 @@ This creates the constraints:
 \mathbf{w}^H\mathbf{s}(\theta_2) = 0\]
 These three constaints can be arranged in a vector $\mathbf{e_0}$, such that:
 \[\mathbf{e_0} = \begin{bmatrix}1\\0\\0\end{bmatrix}\]
-This is also a desired array gain.
+This is the desired array gain.
 
-Ideally some weights needs to be calculated, which can be done using:
+To achieve this, as with any filter some weights needs 
+be included such that these constraints can be met. 
+These can be calculated using:
 \[
 \mathbf{w} = S(S^HS)^{-1}e_0
 \]
@@ -153,8 +164,20 @@ or attenuated. From earlier, the definion of $s(\theta)$
     e^{-j2\pi sin(\theta)}\\
     ...\\
     e^{-j15\pi sin(\theta)}
-\end{bmatrix}\]
-The complex weight vector:
+\end{bmatrix},\qquad
+S=\begin{bmatrix}
+    s(\theta_0) \ s(\theta_1) \ s(\theta_2)\end{bmatrix}
+\Rightarrow
+\begin{bmatrix}
+    1 & 1\\
+    e^{-j\pi sin(\theta_0)}&e^{-j\pi sin(\theta_1)}&e^{-j\pi sin(\theta_2)}\\
+    e^{-j2\pi sin(\theta_0)}&e^{-j2\pi sin(\theta_1)}&e^{-j2\pi sin(\theta_2)}\\
+    \vdots & \vdots  & \vdots \\
+    e^{-j15\pi sin(\theta_0)} & e^{-j15\pi sin(\theta_1)} &e^{-j15\pi sin(\theta_2)}
+\end{bmatrix}
+\]
+
+The complex weight vector is then calculated, from the previous formula for $\mathbf{w}$:
 \[\mathbf{w} = 
 \begin{bmatrix}
     w_0\\
@@ -170,18 +193,18 @@ The complex weight vector:
 -0.0665-0.0292j\\  0.0696-0.0314j\\ -0.0301+0.0651j\\ -0.0097-0.072j
 \end{bmatrix}
 \]
-And the steering matrix $S$:
-\[S=\begin{bmatrix}
-    s(\theta_0) \ s(\theta_1) \ s(\theta_2)\end{bmatrix}
-\Rightarrow
-\begin{bmatrix}
-    1 & 1\\
-    e^{-j\pi sin(\theta_0)}&e^{-j\pi sin(\theta_1)}&e^{-j\pi sin(\theta_2)}\\
-    e^{-j2\pi sin(\theta_0)}&e^{-j2\pi sin(\theta_1)}&e^{-j2\pi sin(\theta_2)}\\
-    \vdots & \vdots  & \vdots \\
-    e^{-j15\pi sin(\theta_0)} & e^{-j15\pi sin(\theta_1)} &e^{-j15\pi sin(\theta_2)}
-\end{bmatrix}
-\] 
+% And the steering matrix $S$:
+% \[S=\begin{bmatrix}
+%     s(\theta_0) \ s(\theta_1) \ s(\theta_2)\end{bmatrix}
+% \Rightarrow
+% \begin{bmatrix}
+%     1 & 1\\
+%     e^{-j\pi sin(\theta_0)}&e^{-j\pi sin(\theta_1)}&e^{-j\pi sin(\theta_2)}\\
+%     e^{-j2\pi sin(\theta_0)}&e^{-j2\pi sin(\theta_1)}&e^{-j2\pi sin(\theta_2)}\\
+%     \vdots & \vdots  & \vdots \\
+%     e^{-j15\pi sin(\theta_0)} & e^{-j15\pi sin(\theta_1)} &e^{-j15\pi sin(\theta_2)}
+% \end{bmatrix}
+% \] 
 Using the formula for array gain:
 \[\mathcal{G}(\theta) = \mathbf{W}^H\mathbf{s(\theta)} = \sum_{i=0}^{M-1} w_i e^{ji\pi sin(\theta)}\]
 This leads to the null steering gain plot:
@@ -204,3 +227,22 @@ This leads to the null steering gain plot:
 A potential improvement to the null-steering beamformer would be to increase the amount 
 of sensors available. Since M is a factor in steering vector, this means that there are 
 more angles available, meaning more selectivity. 
+This can be demonstrated be reiterating the previous exercise, but
+with twice the amount of sensors $M=32$. This leads to the plot:
+
+\begin{figure}[H]
+    \centering  
+    \includegraphics[width=0.65\textwidth]{pics/ex1_4_32sensors.png} 
+    \caption{null-steering array gain for $M=32$}
+    \label{fig:ex_1_4_32sensors}   
+\end{figure}
+
+On figure:\ref{fig:ex_1_4_32sensors}, the effects of increase the number of
+sensors in the array can be seen. The gain lope, which aims at $\theta_0$ appears
+narrower, meaning that it attentuates signals that are even close to it, and
+the lopes for both $\theta_1, \theta_2$ have been decreased to 
+half their original magnitude, this can be seen as an improvement to the
+sensititivty to the desired angle. It however comes at significant cost and complexity. 
+Sensors for this does not come cheap and creating an array twice the size, seems 
+way too expensive for such a marginal improvement, where the desired gain
+is the same, but a for a narrower selection in $\theta_0$
