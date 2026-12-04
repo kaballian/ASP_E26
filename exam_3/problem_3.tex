@@ -17,7 +17,7 @@ However, the order of the signal samples has to be reversed following:
 The additive noise which distorts the input signal is given as:
 \[r_v(l) = 0.3^{|l|}\]
 And since this the signal $s(n)$ has a length of $N = 4$ the 
-autocorellation matrix $\mathbf{R}$ should be a 4x4 matrix.
+autocorelation matrix $\mathbf{R}$ should be a 4x4 matrix.
 \[\mathbf{R}_v = 
 \begin{bmatrix}
     1 & \alpha & \alpha^2 & \dots & \alpha^{N-1}\\
@@ -71,11 +71,47 @@ ran through the filter at $N=13$, marked by the red line, this is the point when
 have essentially sequence matched the very thing it is looking for, essentially maximizing
 the SNR at this point.
 
-The small danger with this particular simulation example is, that there is a small chance
+The inherent danger with this particular simulation example is, that there is a small chance
 that the random number generator, which is responsible for the noise, could create a 
 sequence with the correct signs and matching amplitudes, that the filter
 could be cheated into showing a false positive. Thus increasing the desired sequence 
 would lower this chance.
 
 \subsection{}
+\textit{Discuss how and why the obtained signal-to-noise ratio will change if the 
+noise of the autocorrelation instead if $r_{v2} = 0.6^{|l|}$}
+
+First the SNR can be recalculated using a new autocorrelation matrix:
+\[R_{v2} = \begin{bmatrix}
+    1 & 0.6 & 0.36 & 0.216\\
+    0.6 & 1 & 0.6 & 0.36\\
+    0.36 & 0.6 & 1 & 0.6\\
+    0.216 & 0.36 & 0.6 & 1\\
+\end{bmatrix}
+,\qquad 
+k= \frac{1}{s^T \ \mathbf{R}_v^{-1} \mathbf{s}} = 0.0648
+,\qquad
+h = k \ \mathbf{R}^{-1} s = 
+\begin{bmatrix}
+    -0.111\\
+    0.259\\
+    -0.328\\
+    0.192
+\end{bmatrix}
+\]
+The final SNR in this case is then: $SNR_o = 15.4$ which equates to $11.8 dB$
+
+So it can be seen as an increase in SNR, the reason this is, is because the larger
+factor introduced in $r_{v2}$ is how much each noise sample is correlated to each other.
+From the $\alpha$ notation used ealier, relating to autocorrelation, as it approaches
+1, the energy is concentrated around $\omega = 0$, low frequency DC content, whereas
+lower values of alpha, approaching 0, means that the power spectral density is more spread 
+out over the entire spectrum making it lower everywhere. 
+In this case where the input signal has a sign change for every consecutive sample, means that
+there is more high frequency content. 
+Since $\alpha$ in this question is now larger, means the power spectral density is
+larger towards lower frequenies and the input signal indicates more high frequency
+content is present, this increases the SNR. However it should be noted
+that the total noise power is the same for both cases, this just changes where 
+this power resides.
 

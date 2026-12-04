@@ -8,7 +8,7 @@ gained by plotting it in the time domain, as it appears quite noisy, thus the
 frequency domain is more interesting.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.65\textwidth]{pics/ex2_1_original.png}
+    \includegraphics[width=0.8\textwidth]{pics/ex2_1_original.png}
     \caption{NMR signal loaded and analysed in the frequency domain, and then afterwards
     plottet as the power density spectrum.}
     \label{fig:ex2_1_org}
@@ -23,6 +23,7 @@ One should note here that, the frequency spectrum is limited to half the samplin
 even more frequency content could be present at higher frequencies, however one cannot be
 certain that some noise components could have been aliased down into the \textit{visible} 
 spectrum.
+
 Looking at the power density spectrum, which follows the frequency content, there is almost
 unformly distribued power across the spectrum, however in both plots, it seems decreasing, as in 
 almost inversely proporional to frequency, or $\frac{1}{f}$ noise.
@@ -31,6 +32,7 @@ almost inversely proporional to frequency, or $\frac{1}{f}$ noise.
 \textit{Design an appropriate band-pass filter and use this to carve out the 
 5kHz signal. Determine the envelope of the 5kHz signal, preferably with a Hilber transformation
 based method. What, if anything, can be derived from the envelope?}
+
 To peer deeper into the signal, to gain some insight, a pass-band filter must be implemented.
 From figure: \ref{fig:ex2_1_org} the 5 kHz peak seems very narrow, thus the Q factor of
 the filter must be high, making the filter \textit{narrow}, thus the low and high cutoff points
@@ -67,7 +69,7 @@ and what remains is the amplitude information.
 Implementing the hilbert using the built in function in python scipy, yields:
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.65\textwidth]{pics/ex2_2_hilbert.png}
+    \includegraphics[width=0.8\textwidth]{pics/ex2_2_hilbert.png}
     \caption{The filtered NMR signal in blue, overlaid with the hilbert
     envelope at different time resolutions. It is possible to observe the oscillations
     of the 5kHz. A single window of the time resolution on the picture is highlighed in green, consisting
